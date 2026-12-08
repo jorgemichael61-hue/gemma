@@ -57,10 +57,14 @@ html.white header.solid{border-color:#0a0a0a}html.white .mq{border-color:#0a0a0a
 html.white .hc h1{font-weight:500}html.white .hc p{opacity:1;color:#222}html.white .hc .eyebrow{opacity:1}
 html.white .hbg::after{background:linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 70%,#fff 98%)}
 html.white .hc{background:rgba(255,255,255,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:clamp(20px,3vw,36px) clamp(18px,4vw,48px);box-shadow:0 20px 60px rgba(0,0,0,.08)}html.white .hc h1{text-shadow:none}
-@media(min-width:900px){html.white .hero{place-items:center start;padding:0 0 0 6vw}html.white .hbg{left:38%}html.white .hbg img{object-position:50% 0}
-html.white .hbg::after{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,0) 22%),linear-gradient(180deg,rgba(255,255,255,0) 75%,#fff 100%)}
-html.white .hc{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;text-align:left;max-width:min(560px,36vw);padding:0}
-html.white .hc h1{font-size:clamp(48px,5.4vw,86px)}html.white .hc p{margin-left:0}html.white .cta{justify-content:flex-start}html.white .hmono{display:none}}
+html.white header{background:#fff;border-bottom:1px solid rgba(0,0,0,.1);margin-bottom:0}
+html.white .hero{height:calc(100svh - 104px);min-height:560px}
+@media(max-width:899px){html.white .hero{display:block;height:auto;min-height:0;padding:0}html.white .hbg{position:relative;height:min(62svh,620px)}html.white .hbg img{object-position:50% 0}html.white .hbg::after{display:none}
+html.white .hc{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:30px 20px 100px;margin:0 auto;max-width:640px}html.white .scrl,html.white .hmono{display:none}html.white .hc .fade{opacity:1;transform:none}}
+@media(min-width:900px){html.white .hero{place-items:center start;padding:0 0 0 6vw}html.white .hbg{left:46%;top:0;bottom:0}html.white .hbg img{object-fit:cover;object-position:50% 100%}
+html.white .hbg::after{background:linear-gradient(180deg,rgba(255,255,255,0) 85%,#fff 100%)}
+html.white .hc{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;text-align:left;max-width:min(520px,38vw);padding:0}
+html.white .hc h1{font-size:clamp(44px,4.8vw,80px)}html.white .hc p{margin-left:0}html.white .cta{justify-content:flex-start}html.white .hmono{display:none}}
 html.white .man{background:#0a0a0a;color:#f4f4f4}html.white .man .sig{filter:none}html.white .man p span.em{color:#fff}
 html.white footer{background:#f3f3f3;border-top:1px solid #0a0a0a}html.white .fcols{border-color:rgba(0,0,0,.2)}html.white .fcols a{opacity:.8}
 html.white .head p,html.white .card .colr{opacity:.8}html.white .lk .intro p{opacity:.85}
@@ -494,12 +498,13 @@ if(!popped)setTimeout(()=>{if(!$('.dr.on,.modal.on')){$('#pop').classList.add('o
 /* ---------- version toggle ---------- */
 const VS=['colour','bw','white'];
 const setV=v=>{const r=document.documentElement;r.classList.toggle('bw',v==='bw');r.classList.toggle('white',v==='white');W=v==='white';
- $('.hbg img').setAttribute('src',W?'img/hero-white.jpg':'img/hero.jpg');
+ $('.hbg img').setAttribute('src',W?(innerWidth>=600?'img/hero-white-duo.jpg':'img/hero-white.jpg'):'img/hero.jpg');
  $$('img.pic').forEach(i=>{if(W&&i.getAttribute('src')==='img/campaign.jpg'){i.setAttribute('src','img/aura.jpg');i.dataset.sw=1}else if(!W&&i.dataset.sw){i.setAttribute('src','img/campaign.jpg');delete i.dataset.sw}});
  $$('.vt button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
 const fromHash=()=>VS.includes(location.hash.slice(1))?location.hash.slice(1):'colour';
 $$('.vt button').forEach(b=>b.onclick=()=>{setV(b.dataset.v);history.replaceState(null,'',b.dataset.v==='colour'?location.pathname+location.search:'#'+b.dataset.v)});
-setV(fromHash());addEventListener('hashchange',()=>setV(fromHash()));
+setV(fromHash());
+let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(W)$('.hbg img').setAttribute('src',innerWidth>=600?'img/hero-white-duo.jpg':'img/hero-white.jpg')},200)});addEventListener('hashchange',()=>setV(fromHash()));
 /* ---------- reveal ---------- */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});$$('.rv').forEach(el=>io.observe(el));
 }
